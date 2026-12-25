@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dejavú Intelligent Machines — Live Product Demo & Dual-MCP Showcase</title>
+  <meta name="description" content="Interactive product showcase for Dejavú Intelligent Machines: Dual Grok + Claude MCP Bridge, Clothing Brand Landed Cost & QC Kit, Live Web Audio Drum Sampler, and Creator Tool Ecosystem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="bg-mesh" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="ambient-glow glow-amber" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" stroke="url(#brandGrad)" stroke-width="1.8"/>
+            <path d="M7.5 8.5H12.5C14.7091 8.5 16.5 10.2909 16.5 12.5C16.5 14.7091 14.7091 16.5 12.5 16.5H7.5V8.5Z" stroke="url(#brandGrad)" stroke-width="1.8"/>
+            <circle cx="11.5" cy="12.5" r="1.6" fill="#38bdf8"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="0.5" stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Dejavú</strong>
+          <span class="brand-sub">Intelligent Machines</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#mcp-orchestrator" class="nav-link">Dual MCP Layer</a>
+        <a href="#clothing-kit" class="nav-link">Clothing Ops Kit</a>
+        <a href="#drum-studio" class="nav-link">Beat Studio</a>
+        <a href="#ecosystem" class="nav-link">Ecosystem</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://dejavumarket.gumroad.com" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+          33 Products ↗
+        </a>
+        <a href="#mcp-orchestrator" class="btn btn-primary btn-sm">
+          Launch Demo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="container">
+        <div class="hero-badge reveal">
+          <span class="pulse-dot"></span>
+          <span>LIVE INTERACTIVE PROTOTYPE · QUINCY, WASHINGTON</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Focused Digital Tools &amp;<br />
+          <span class="gradient-text">Dual-Model MCP Workflows</span><br />
+          for Independent Creators.
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          Dejavú Intelligent Machines builds narrow, ready-to-use operational kits, royalty-free audio packs,
+          and browser-native web apps for solo clothing brand founders, music producers, and AI builders —
+          orchestrated internally through a local-first <strong>Grok + Claude MCP Bridge</strong>.
+        </p>
+
+        <div class="hero-cta reveal">
+          <a href="#mcp-orchestrator" class="btn btn-primary btn-lg">
+            <span>Run Dual-MCP Orchestrator</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="#clothing-kit" class="btn btn-secondary btn-lg">
+            <span>Try Landed Cost Calculator</span>
+          </a>
+          <a href="#drum-studio" class="btn btn-ghost btn-lg">
+            <span>Play Web Audio Sampler</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics reveal">
+          <div class="metric-card glass">
+            <div class="metric-value" data-count="33">33</div>
+            <div class="metric-label">Published Digital Products</div>
+            <div class="metric-sub">Live on Gumroad across 3 lines</div>
+          </div>
+          <div class="metric-card glass">
+            <div class="metric-value">2× MCP</div>
+            <div class="metric-label">Grok + Claude Bridge</div>
+            <div class="metric-sub">Protocol 2026-07-28 · Local-First</div>
+          </div>
+          <div class="metric-card glass">
+            <div class="metric-value">100%</div>
+            <div class="metric-label">Browser-Native Demos</div>
+            <div class="metric-sub">Zero install · On-device compute</div>
+          </div>
+          <div class="metric-card glass">
+            <div class="metric-value">Solo</div>
+            <div class="metric-label">Founder-Built Studio</div>
+            <div class="metric-sub">Clothing · Music · Engineering</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Dual MCP Layer (Grok + Claude) Interactive Orchestrator -->
+    <section class="section" id="mcp-orchestrator">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow eyebrow-cyan">01 · ARCHITECTURE &amp; LIVE TRACE</div>
+          <h2 class="section-title">Dual MCP Layer: <span class="text-cyan">Grok</span> + <span class="text-amber">Claude</span></h2>
+          <p class="section-desc">
+            Powered by <code>dejavu-mcp-bridge</code> (stdio + loopback Streamable HTTP on <code>127.0.0.1:8765/mcp</code>)
+            and the Clearance orchestrator. Select a real Dejavú workflow below to run an animated, deterministic
+            JSON-RPC 2.0 trace showing how Grok and Claude coordinate over a shared, secret-redacted SQLite handoff bus.
+          </p>
+        </div>
+
+        <!-- Workflow Selector Tabs -->
+        <div class="workflow-bar reveal" role="tablist" aria-label="MCP Workflows">
+          <button class="workflow-tab active" data-workflow="clothing" role="tab" aria-selected="true">
+            <span class="tab-icon">🧥</span>
+            <span class="tab-meta">
+              <strong>Clothing Tech Pack &amp; Costing</strong>
+              <small>Factory RFQ → Landed Cost &amp; QC Spec</small>
+            </span>
+          </button>
+          <button class="workflow-tab" data-workflow="music" role="tab" aria-selected="false">
+            <span class="tab-icon">🥁</span>
+            <span class="tab-meta">
+              <strong>Drum Kit &amp; Split Sheet Packaging</strong>
+              <small>Sample Manifest → Beat Lease Clauses</small>
+            </span>
+          </button>
+          <button class="workflow-tab" data-workflow="ai" role="tab" aria-selected="false">
+            <span class="tab-icon">⚡</span>
+            <span class="tab-meta">
+              <strong>AI Prompt &amp; Document QA</strong>
+              <small>Creator SOP → Verified Prompt Pack</small>
+            </span>
+          </button>
+        </div>
+
+        <!-- Dual MCP Topology + Controls -->
+        <div class="mcp-grid reveal">
+          <div class="mcp-stage glass">
+            <div class="stage-topbar">
+              <div class="stage-status">
+                <span class="status-dot" id="mcp-status-dot"></span>
+                <span id="mcp-status-text">Ready — Select a workflow and click Run Live Trace</span>
+              </div>
+              <div class="stage-controls">
+                <label class="speed-toggle" title="Toggle trace animation speed">
+                  <input type="checkbox" id="mcp-fast-toggle" />
+                  <span>2× Speed</span>
+                </label>
+                <button class="btn btn-primary btn-sm" id="mcp-run-btn">▶ Run Live Trace</button>
+                <button class="btn btn-ghost btn-sm" id="mcp-reset-btn">↺ Reset</button>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Dual-MCP Topology -->
+            <div class="topology-wrap">
+              <svg id="mcp-svg" viewBox="0 0 840 310" class="topology-svg" role="img" aria-label="Dual MCP Architecture Diagram connecting Grok, Dejavu MCP Bridge, and Claude">
+                <defs>
+                  <linearGradient id="gradCyanViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#818cf8"/>
+                  </linearGradient>
+                  <linearGradient id="gradVioletAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#818cf8"/>
+                    <stop offset="100%" stop-color="#f59e0b"/>
+                  </linearGradient>
+                  <filter id="glowStrong" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Background subtle grid -->
+                <g opacity="0.14" stroke="#94a3b8" stroke-width="0.5">
+                  <line x1="0" y1="75" x2="840" y2="75" stroke-dasharray="4 6"/>
+                  <line x1="0" y1="155" x2="840" y2="155" stroke-dasharray="4 6"/>
+                  <line x1="0" y1="235" x2="840" y2="235" stroke-dasharray="4 6"/>
+                </g>
+
+                <!-- Connection Paths -->
+                <!-- Grok -> Bridge (top curve) -->
+                <path id="path-grok-to-bridge" class="mcp-path" d="M 210 132 C 275 88, 310 88, 355 132" fill="none" stroke="url(#gradCyanViolet)" stroke-width="2.4" stroke-dasharray="6 5"/>
+                <!-- Bridge -> Grok (bottom curve) -->
+                <path id="path-bridge-to-grok" class="mcp-path" d="M 355 178 C 310 222, 275 222, 210 178" fill="none" stroke="url(#gradCyanViolet)" stroke-width="2.4" stroke-dasharray="6 5"/>
+                <!-- Bridge -> Claude (top curve) -->
+                <path id="path-bridge-to-claude" class="mcp-path" d="M 485 132 C 530 88, 565 88, 630 132" fill="none" stroke="url(#gradVioletAmber)" stroke-width="2.4" stroke-dasharray="6 5"/>
+                <!-- Claude -> Bridge (bottom curve) -->
+                <path id="path-claude-to-bridge" class="mcp-path" d="M 630 178 C 565 222, 530 222, 485 178" fill="none" stroke="url(#gradVioletAmber)" stroke-width="2.4" stroke-dasharray="6 5"/>
+
+                <!-- Labels on paths -->
+                <text x="282" y="90" text-anchor="middle" class="path-label">write_handoff / stdio</text>
+                <text x="282" y="232" text-anchor="middle" class="path-label">structured artifact</text>
+                <text x="558" y="90" text-anchor="middle" class="path-label">ask_claude / HTTP</text>
+                <text x="558" y="232" text-anchor="middle" class="path-label">verified response</text>
+
+                <!-- Animated Signal Packet -->
+                <g id="mcp-packet" opacity="0" filter="url(#glowStrong)">
+                  <circle r="7" fill="#38bdf8" id="mcp-packet-dot"/>
+                  <circle r="13" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.5" id="mcp-packet-ring"/>
+                </g>
+
+                <!-- Node 1: Grok -->
+                <g class="mcp-node" id="node-grok" transform="translate(30, 88)">
+                  <rect width="180" height="134" rx="16" class="node-box node-grok-box"/>
+                  <circle cx="24" cy="26" r="5" fill="#38bdf8" class="node-led"/>
+                  <text x="38" y="30" class="node-kicker" fill="#38bdf8">AGENT · GROK-BOT</text>
+                  <text x="20" y="60" class="node-title">Grok Layer</text>
+                  <text x="20" y="82" class="node-sub">Fast synthesis, routing,</text>
+                  <text x="20" y="98" class="node-sub">live tool orchestration</text>
+                  <rect x="20" y="108" width="140" height="16" rx="4" fill="rgba(56,189,248,0.12)"/>
+                  <text x="90" y="119" text-anchor="middle" class="node-pill" fill="#7dd3fc">stdio · JSON-RPC 2.0</text>
+                </g>
+
+                <!-- Node 2: Dejavu MCP Bridge + Clearance -->
+                <g class="mcp-node" id="node-bridge" transform="translate(355, 76)">
+                  <rect width="130" height="158" rx="18" class="node-box node-bridge-box"/>
+                  <circle cx="65" cy="24" r="5" fill="#818cf8" class="node-led"/>
+                  <text x="65" y="44" text-anchor="middle" class="node-kicker" fill="#a5b4fc">MCP BRIDGE</text>
+                  <text x="65" y="68" text-anchor="middle" class="node-title-sm">Clearance</text>
+                  <text x="65" y="86" text-anchor="middle" class="node-title-sm">Handoff Bus</text>
+                  <text x="65" y="110" text-anchor="middle" class="node-sub-sm">SQLite 0600 · Redact</text>
+                  <text x="65" y="126" text-anchor="middle" class="node-sub-sm">127.0.0.1:8765/mcp</text>
+                  <rect x="14" y="134" width="102" height="16" rx="4" fill="rgba(129,140,248,0.16)"/>
+                  <text x="65" y="145" text-anchor="middle" class="node-pill" fill="#c7d2fe">REV 2026-07-28</text>
+                </g>
+
+                <!-- Node 3: Claude -->
+                <g class="mcp-node" id="node-claude" transform="translate(630, 88)">
+                  <rect width="180" height="134" rx="16" class="node-box node-claude-box"/>
+                  <circle cx="24" cy="26" r="5" fill="#f59e0b" class="node-led"/>
+                  <text x="38" y="30" class="node-kicker" fill="#fbbf24">AGENT · CLAUDE</text>
+                  <text x="20" y="60" class="node-title">Claude Layer</text>
+                  <text x="20" y="82" class="node-sub">Deep verification, spec</text>
+                  <text x="20" y="98" class="node-sub">auditing &amp; structured JSON</text>
+                  <rect x="20" y="108" width="140" height="16" rx="4" fill="rgba(245,158,11,0.12)"/>
+                  <text x="90" y="119" text-anchor="middle" class="node-pill" fill="#fcd34d">ask_claude · redaction</text>
+                </g>
+
+                <!-- Footer safety bar inside SVG -->
+                <text x="420" y="290" text-anchor="middle" class="svg-footer-note">
+                  Safety Gate: Loopback-only HTTP · Secret-redacted bus · Append-only step log · Zero keys exposed in browser
+                </text>
+              </svg>
+            </div>
+
+            <!-- Step Progress Pills -->
+            <div class="trace-steps" id="mcp-step-pills"></div>
+          </div>
+
+          <!-- Right Column: Live JSON-RPC Trace Terminal & Structured Output -->
+          <div class="mcp-console-col">
+            <div class="terminal glass">
+              <div class="terminal-head">
+                <div class="term-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="term-title">mcp-bridge-trace.jsonl — live deterministic log</span>
+                <span class="term-badge" id="mcp-latency-badge">0 ms</span>
+              </div>
+              <div class="terminal-body" id="mcp-terminal" aria-live="polite">
+                <div class="term-placeholder">
+                  Click <strong>▶ Run Live Trace</strong> to stream JSON-RPC 2.0 tool calls across Grok → Dejavú MCP Bridge → Claude.
+                </div>
+              </div>
+            </div>
+
+            <div class="output-card glass" id="mcp-output-card">
+              <div class="output-head">
+                <span class="output-badge">STRUCTURED OUTPUT ARTIFACT</span>
+                <span class="output-status" id="mcp-output-status">Awaiting run</span>
+              </div>
+              <div class="output-body" id="mcp-output-body">
+                <p class="muted">Final verified deliverable from the dual-model pipeline appears here once the trace completes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Clothing Brand Operations Kit — Live Landed Cost & Margin Calculator -->
+    <section class="section" id="clothing-kit">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow eyebrow-emerald">02 · LIVE PRODUCT DEMO · CLOTHING OPS</div>
+          <h2 class="section-title">Landed Cost, Margin &amp; <span class="text-emerald">QC Inspection</span> Kit</h2>
+          <p class="section-desc">
+            A live browser preview of Dejavú's Clothing Brand Operations Kits — turning factory RFQ quotes,
+            tariffs, freight, and garment inspection tolerances into instant unit economics before a founder approves a production run.
+          </p>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="preset-row reveal">
+          <span class="preset-label">Garment Presets:</span>
+          <button class="chip active" data-garment="hoodie">Heavyweight Hoodie (450 GSM)</button>
+          <button class="chip" data-garment="tee">Cut &amp; Sew Graphic Tee</button>
+          <button class="chip" data-garment="cap">Embroidered Structured Cap</button>
+        </div>
+
+        <div class="calc-grid reveal">
+          <!-- Inputs Card -->
+          <div class="glass card-pad">
+            <h3 class="card-title">Production &amp; Pricing Inputs</h3>
+
+            <div class="input-group">
+              <div class="input-header">
+                <label for="in-fob">Unit FOB Cost (Factory)</label>
+                <span class="input-val mono" id="val-fob">$18.50</span>
+              </div>
+              <input type="range" id="in-fob" min="3" max="80" step="0.5" value="18.5" />
+            </div>
+
+            <div class="input-group">
+              <div class="input-header">
+                <label for="in-freight">Freight &amp; Shipping / Unit</label>
+                <span class="input-val mono" id="val-freight">$4.20</span>
+              </div>
+              <input type="range" id="in-freight" min="0.5" max="20" step="0.1" value="4.2" />
+            </div>
+
+            <div class="input-group">
+              <div class="input-header">
+                <label for="in-duty">Import Duty &amp; Tariff (%)</label>
+                <span class="input-val mono" id="val-duty">16.5%</span>
+              </div>
+              <input type="range" id="in-duty" min="0" max="45" step="0.5" value="16.5" />
+            </div>
+
+            <div class="input-group">
+              <div class="input-header">
+                <label for="in-pack">Packaging, Hangtags &amp; Polybag / Unit</label>
+                <span class="input-val mono" id="val-pack">$1.85</span>
+              </div>
+              <input type="range" id="in-pack" min="0.25" max="10" step="0.05" value="1.85" />
+            </div>
+
+            <div class="input-group">
+              <div class="input-header">
+                <label for="in-moq">Production Run (MOQ Units)</label>
+                <span class="input-val mono" id="val-moq">150 units</span>
+              </div>
+              <input type="range" id="in-moq" min="25" max="1000" step="25" value="150" />
+            </div>
+
+            <div class="input-group">
+              <div class="input-header">
+                <label for="in-retail">Target Retail Price (DTC)</label>
+                <span class="input-val mono" id="val-retail">$88.00</span>
+              </div>
+              <input type="range" id="in-retail" min="15" max="250" step="1" value="88" />
+            </div>
+          </div>
+
+          <!-- Outputs & Breakdown Card -->
+          <div class="glass card-pad">
+            <div class="output-top">
+              <h3 class="card-title">Live Unit Economics</h3>
+              <span class="health-badge healthy" id="margin-health">Healthy DTC Margin</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <span class="kpi-label">True Landed Cost</span>
+                <span class="kpi-num mono" id="out-landed">$27.60</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Gross Profit / Unit</span>
+                <span class="kpi-num mono text-emerald" id="out-profit">$60.40</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Gross Margin</span>
+                <span class="kpi-num mono text-cyan" id="out-margin">68.6%</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Break-Even Units</span>
+                <span class="kpi-num mono text-amber" id="out-breakeven">48 / 150</span>
+              </div>
+            </div>
+
+            <!-- Animated Stacked Cost Breakdown Bar -->
+            <div class="bar-section">
+              <div class="bar-header">
+                <span>Retail Price Allocation (<span id="out-retail-label" class="mono">$88.00</span>)</span>
+                <span class="mono" id="out-markup">3.19× Markup</span>
+              </div>
+              <div class="stacked-bar" aria-label="Unit cost and margin breakdown">
+                <div class="seg seg-fob" id="seg-fob" title="FOB Cost"></div>
+                <div class="seg seg-duty" id="seg-duty" title="Duty"></div>
+                <div class="seg seg-freight" id="seg-freight" title="Freight"></div>
+                <div class="seg seg-pack" id="seg-pack" title="Packaging"></div>
+                <div class="seg seg-profit" id="seg-profit" title="Gross Profit"></div>
+              </div>
+              <div class="bar-legend">
+                <span><i class="swatch seg-fob"></i>FOB <b id="leg-fob">$18.50</b></span>
+                <span><i class="swatch seg-duty"></i>Duty <b id="leg-duty">$3.05</b></span>
+                <span><i class="swatch seg-freight"></i>Freight <b id="leg-freight">$4.20</b></span>
+                <span><i class="swatch seg-pack"></i>Pack <b id="leg-pack">$1.85</b></span>
+                <span><i class="swatch seg-profit"></i>Profit <b id="leg-profit">$60.40</b></span>
+              </div>
+            </div>
+
+            <!-- Run Summary -->
+            <div class="run-summary">
+              <div class="run-row">
+                <span>Total Capital Required (MOQ × Landed)</span>
+                <strong class="mono" id="out-capital">$4,140.38</strong>
+              </div>
+              <div class="run-row">
+                <span>Projected Gross Revenue (100% Sell-Through)</span>
+                <strong class="mono" id="out-revenue">$13,200.00</strong>
+              </div>
+              <div class="run-row">
+                <span>Projected Run Gross Profit</span>
+                <strong class="mono text-emerald" id="out-run-profit">$9,059.63</strong>
+              </div>
+            </div>
+
+            <!-- Interactive QC Checklist Preview -->
+            <div class="qc-panel">
+              <div class="qc-head">
+                <h4>Pre-Shipment Garment QC Checklist</h4>
+                <span class="qc-verdict" id="qc-verdict">4 / 6 Passed</span>
+              </div>
+              <div class="qc-progress-track">
+                <div class="qc-progress-fill" id="qc-progress-fill"></div>
+              </div>
+              <ul class="qc-list" id="qc-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Music & Beat Studio — Live Playable Web Audio Drum Sampler -->
+    <section class="section" id="drum-studio">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow eyebrow-amber">03 · LIVE PRODUCT DEMO · MUSIC &amp; AUDIO</div>
+          <h2 class="section-title">Web Audio <span class="text-amber">Drum Sampler</span> &amp; Sequencer</h2>
+          <p class="section-desc">
+            Playable right in the browser with zero external audio files — every Kick, Snare, Hi-Hat, 808 Bass, Clap,
+            Rimshot, and Perc is synthesized live via the Web Audio API, inspired by Dejavú's royalty-free Boom Bap,
+            Trap, Lo-Fi, and Drill drum kits.
+          </p>
+        </div>
+
+        <div class="studio-shell glass reveal">
+          <!-- Transport & Presets -->
+          <div class="studio-topbar">
+            <div class="transport-group">
+              <button class="btn btn-primary" id="seq-play-btn">▶ Play Pattern</button>
+              <button class="btn btn-ghost btn-sm" id="seq-clear-btn">Clear Grid</button>
+            </div>
+
+            <div class="preset-pills" role="group" aria-label="Genre Presets">
+              <button class="chip active" data-beat="boombap">Boom Bap · 92</button>
+              <button class="chip" data-beat="trap">Trap · 140</button>
+              <button class="chip" data-beat="lofi">Lo-Fi · 78</button>
+              <button class="chip" data-beat="drill">Drill · 144</button>
+            </div>
+
+            <div class="bpm-control">
+              <label for="seq-bpm">BPM</label>
+              <input type="range" id="seq-bpm" min="65" max="175" value="92" />
+              <span class="mono bpm-readout" id="seq-bpm-val">92</span>
+            </div>
+          </div>
+
+          <!-- Real-Time Audio Visualizer -->
+          <div class="visualizer-wrap">
+            <canvas id="audio-viz" width="960" height="120" aria-label="Real-time audio spectrum and waveform visualizer"></canvas>
+            <span class="viz-tag">REAL-TIME WEB AUDIO FFT · 60 FPS</span>
+          </div>
+
+          <!-- 8 Playable Pads -->
+          <div class="pads-section">
+            <div class="pads-header">
+              <span>Live Trigger Pads <small class="muted">(Click or press keys 1–8)</small></span>
+              <span class="mono muted" id="last-pad-hit">Ready</span>
+            </div>
+            <div class="pads-grid" id="drum-pads"></div>
+          </div>
+
+          <!-- 16-Step Pattern Sequencer -->
+          <div class="seq-section">
+            <div class="seq-header">
+              <span>16-Step Pattern Sequencer</span>
+              <span class="mono muted">Click cells to toggle hits</span>
+            </div>
+            <div class="seq-grid-wrap">
+              <div class="seq-grid" id="seq-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Live Ecosystem & Products Showcase -->
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow eyebrow-violet">04 · LIVE ECOSYSTEM &amp; R&amp;D</div>
+          <h2 class="section-title">Shipped Products &amp; <span class="text-violet">Engineering Discipline</span></h2>
+          <p class="section-desc">
+            Every product is designed, built, and shipped directly by founder William Peterson — spanning
+            33 published Gumroad tools, browser-native web apps, and reproducible internal R&amp;D systems.
+          </p>
+        </div>
+
+        <div class="eco-grid reveal">
+          <!-- Featured Live Web App -->
+          <article class="eco-card glass eco-featured">
+            <div class="eco-tag tag-cyan">LIVE DEPLOYED WEB APP</div>
+            <h3>Dejavú Lie Detector</h3>
+            <p>
+              Entertainment-only face-reading web app powered by on-device <strong>MediaPipe</strong> face landmarks.
+              Runs 100% locally in the browser with zero server video upload — demonstrating Dejavú's ability to
+              ship self-contained, interactive browser applications.
+            </p>
+            <div class="eco-meta">
+              <span>MediaPipe Landmarks</span>
+              <span>On-Device Privacy</span>
+              <span>Fly.io HTTPS</span>
+            </div>
+            <a href="https://dejavu-lie-detector.fly.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open Live App ↗
+            </a>
+          </article>
+
+          <!-- Product Line 1 -->
+          <article class="eco-card glass">
+            <div class="eco-tag tag-emerald">GUMROAD LINE 01</div>
+            <h3>Clothing Brand Operations Kits</h3>
+            <p>
+              Formula-driven Excel &amp; Google Sheets tools built around the real production sequence: factory RFQ &amp;
+              sample review, garment QC inspection, costing &amp; landed cost, inventory/reorder tracking, tech packs,
+              line sheets, pricing calculators, and packaging dielines.
+            </p>
+            <a href="https://dejavumarket.gumroad.com" target="_blank" rel="noopener noreferrer" class="eco-link">
+              Explore on Gumroad →
+            </a>
+          </article>
+
+          <!-- Product Line 2 -->
+          <article class="eco-card glass">
+            <div class="eco-tag tag-amber">GUMROAD LINE 02</div>
+            <h3>Royalty-Free Music &amp; Drum Kits</h3>
+            <p>
+              Genre-specific royalty-free drum kits covering Boom Bap, Trap, Lo-Fi, Drill, House, and Jersey Club,
+              plus an 808 bass pack, a free starter drum sampler, and a split sheet &amp; beat lease documentation kit
+              so independent producers protect song ownership.
+            </p>
+            <a href="https://dejavumarket.gumroad.com" target="_blank" rel="noopener noreferrer" class="eco-link">
+              Browse Audio Kits →
+            </a>
+          </article>
+
+          <!-- Product Line 3 -->
+          <article class="eco-card glass">
+            <div class="eco-tag tag-cyan">GUMROAD LINE 03</div>
+            <h3>AI Prompt Packs &amp; Templates</h3>
+            <p>
+              Two free starter packs alongside structured paid templates for AI agent prompts, AI tool specifications,
+              and grounded document QA workflows — built for solo builders who need repeatable results without enterprise overhead.
+            </p>
+            <a href="https://dejavumarket.gumroad.com" target="_blank" rel="noopener noreferrer" class="eco-link">
+              View Prompt Packs →
+            </a>
+          </article>
+
+          <!-- Internal R&D: ghostbot -->
+          <article class="eco-card glass eco-wide">
+            <div class="eco-tag tag-violet">INTERNAL R&amp;D DISCIPLINE · PAPER-ONLY</div>
+            <h3>ghostbot — Pre-Registered, Append-Only Strategy Research</h3>
+            <p>
+              Behind Dejavú's creator tools is an internal AI-assisted R&amp;D engine, <code>ghostbot</code>, built to enforce
+              scientific rigor. It backtests rule sets in parallel on public market data, freezes rules with cryptographic
+              fingerprints, logs every variant tried in append-only records, and scores nightly automated paper forward tests
+              (deliberately held to a 180-day minimum evaluation window). <strong>No real money is traded.</strong> The same
+              habits — pre-registering checks, logging every run, and preventing silent edits — carry directly into how
+              Dejavú builds and documents its creator software.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Dejavú Intelligent Machines</div>
+        <p class="footer-sub">Founded by William Peterson · Quincy, Washington · Early-Stage Digital Studio (33 Published Products)</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://dejavumarket.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Shop</a>
+        <a href="https://dejavu-lie-detector.fly.dev" target="_blank" rel="noopener noreferrer">Lie Detector App</a>
+        <a href="https://github.com/iamlover-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://x.com/dejavuintelmach" target="_blank" rel="noopener noreferrer">X (@dejavuintelmach)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
